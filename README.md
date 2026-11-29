@@ -4,6 +4,8 @@
 
 Arrange the widgets of the KDE Plasma desktop on grids.
 
+It works with or without [pannel-arrange](https://github.com/ClarkBoggle/pannel-arrange):
+
 In desktop edit mode, a grid is drawn and an **Arrange Desktop** panel appears:
 
 - **Shortcuts** tab: shortcuts (*Icon* widgets) snap to a grid of cells, all with
