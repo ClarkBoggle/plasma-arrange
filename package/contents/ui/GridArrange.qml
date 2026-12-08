@@ -84,7 +84,7 @@ Item {
     }
 
     // Plasmoid grid cell of this desktop if it is the one shown on the screen
-    // named screenName, otherwise null. For the panels of plasma-pannel, which
+    // named screenName, otherwise null. For the panels of panel-arrange, which
     // size the popups of their widgets on it (see GridDrag.desktops).
     function plasmoidCellOn(screenName: string): var {
         if (Plasmoid.pluginName !== "org.kde.desktopcontainment" || !Plasmoid.isContainment
