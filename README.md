@@ -4,6 +4,8 @@
 
 Arrange the widgets of the KDE Plasma desktop on grids.
 
+It works with or without [panel-arrange](https://github.com/ClarkBoggle/panel-arrange)
+
 In desktop edit mode, a grid is drawn and an **Arrange Desktop** panel appears:
 
 - **Shortcuts** tab: shortcuts (*Icon* widgets) snap to a grid of cells, all with
@@ -64,6 +66,9 @@ git clone https://github.com/ClarkBoggle/plasma-arrange.git
 cd plasma-arrange
 ./install.sh
 ```
+
+Clone with git as above (not a ZIP download, which `install.sh` refuses): the
+updates for new Plasma versions are made with git, in the clone.
 
 `install.sh` builds the translations, copies `package/` to
 `~/.local/share/plasma/plasmoids/org.kde.desktopcontainment` and reloads the
