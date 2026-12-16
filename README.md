@@ -53,7 +53,7 @@ widgets snapped to it.
 
 ## Requirements
 
-- KDE Plasma 6.8 (made and tested with 6.8.2, on Wayland)
+- KDE Plasma 6.8 (made and tested with 6.8.2, updated for 6.8.4, on Wayland)
 - `gettext` (to build the translations)
 - Plasma started by systemd (`plasma-plasmashell` user service, the default)
 
@@ -106,7 +106,7 @@ plasma-arrange is updated for that version.
 ## Files
 
 `package/` is a copy of `/usr/share/plasma/plasmoids/org.kde.desktopcontainment`
-from Plasma 6.8.2 (tag `plasma-6.8.2`). Compared to it:
+from Plasma 6.8.4 (tag `plasma-6.8.4`). Compared to it:
 
 **Added**
 
@@ -146,7 +146,7 @@ the other tab). These lines must be carried over when a Plasma update changes
 In total: 24 lines added (5 of them comments), 4 lines of Plasma changed.
 Line numbers are those of the modified `main.qml`.
 
-**1. Layout cells** (line 309)
+**1. Layout cells** (line 313)
 
 The layout rounds the position and size of every widget to whole cells, which
 shrank the shortcut icons. With 1 px cells it rounds nothing, and `GridArrange`
@@ -172,7 +172,7 @@ previously computed from the cells, is unchanged.
 +            defaultItemHeight: Kirigami.Units.iconSizes.small * 6
 ```
 
-**2. While dragging** (line 363)
+**2. While dragging** (line 367)
 
 The position is passed on, so that the green placeholder shows the snapped place,
 and the point where the mouse holds the widget, for a move to another screen.
@@ -187,7 +187,7 @@ leaves for another screen.
                      const pos = mapToItem(root.parent, dragCenter.x, dragCenter.y);
 ```
 
-**3. The `GridArrange` instance** (line 392, after `placeHolder`)
+**3. The `GridArrange` instance** (line 396, after `placeHolder`)
 
 Below the widgets; active only in edit mode, on a *Desktop* layout (not
 Folder View). It gets the panel: it follows and changes its tab, and handles its
@@ -204,7 +204,7 @@ settings and buttons.
 +            }
 ```
 
-**4. The `GridPanel` instance** (line 470, before `Component.onCompleted`)
+**4. The `GridPanel` instance** (line 474, before `Component.onCompleted`)
 
 The *Arrange Desktop* panel, at the top center, shown in edit mode.
 
