@@ -74,7 +74,7 @@ FocusScope {
             }
 
             if (!main.editor) {
-                editor = editorComponent.createObject(listener);
+                editor = editorComponent.createObject(main);
             }
 
             main.editor.targetItem = gridView.currentItem;
@@ -231,12 +231,6 @@ FocusScope {
                 return;
             }
 
-            // Ignore clicks if main.editor is enabled and we click on that
-            // BUG:494558
-            if (main.editor && childAt(mouse.x, mouse.y) === main.editor) {
-                return;
-            }
-
             scrollArea.focus = true;
 
             if (mouse.buttons & Qt.BackButton) {
@@ -244,7 +238,7 @@ FocusScope {
                 return;
             }
 
-            if (main.editor && childAt(mouse.x, mouse.y) !== main.editor) {
+            if (main.editor) {
                 main.editor.commit();
             }
 
@@ -350,8 +344,7 @@ FocusScope {
         onClicked: mouse => {
             clearPressState();
 
-            if (mouse.button === Qt.RightButton ||
-                (main.editor && childAt(mouse.x, mouse.y) === main.editor)) {
+            if (mouse.button === Qt.RightButton) {
                 return;
             }
 
@@ -476,6 +469,9 @@ FocusScope {
             // Drag initiation.
             if (pressX !== -1 && root.isDrag(pressX, pressY, mouse.x, mouse.y)) {
                 if (pressedItem !== null && dir.isSelected(positioner.map(pressedItem.index))) {
+                    if (pressedItem.dragImageBeingGenerated) {
+                        return; // this should be very fast, we can try again next pixel
+                    }
                     pressedItem.hideToolTip();
                     gridView.verticalDropHitscanOffset = pressedItem.iconArea.y + (pressedItem.iconArea.height / 2);
                     dir.dragSelected(mouse.x, mouse.y);
@@ -962,7 +958,7 @@ FocusScope {
                 Keys.onMenuPressed: event => {
                     if (currentIndex !== -1 && dir.hasSelection() && currentItem) {
                         dir.setSelected(positioner.map(currentIndex));
-                        dir.openContextMenu(currentItem, event.modifiers);
+                        dir.openContextMenu(currentItem, event.modifiers, false);
                     } else {
                         // Otherwise let the containment handle it.
                         event.accepted = false;
@@ -1037,7 +1033,7 @@ FocusScope {
                         dir.refresh();
                     } else if (event.matches(StandardKey.SelectAll)) {
                         positioner.setRangeSelected(0, count - 1);
-                    } else if ( (root.inPanel || !main.krunnerAvailable || Plasmoid.configuration.useTypeAhead) && event.text.length === 1 && (event.modifiers === Qt.NoModifier || event.modifiers === Qt.ShiftModifier)) {
+                    } else if ( (root.inPanel || !main.krunnerAvailable || Plasmoid.configuration.useTypeAhead) && event.text.length === 1 && (event.modifiers === Qt.NoModifier || event.modifiers === Qt.ShiftModifier || (event.modifiers & Qt.KeypadModifier)) ) {
                         typeAheadTimer.restart();
                         const charPressed = event.text.toLowerCase();
 
@@ -1320,6 +1316,8 @@ FocusScope {
                     gridView.currentIndex = positioner.move(moves);
                     gridView.forceLayout();
                 }
+
+                main.generateDragImage(); // in case the user drags again
             }
         }
 
